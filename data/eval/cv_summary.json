@@ -1,0 +1,119 @@
+{
+  "mae_train": {
+    "mean": 10679.41,
+    "std": 1488.72
+  },
+  "rmse_train": {
+    "mean": 13126.4,
+    "std": 1862.04
+  },
+  "mae_val": {
+    "mean": 32369.04,
+    "std": 9264.45
+  },
+  "rmse_val": {
+    "mean": 39598.78,
+    "std": 11109.26
+  },
+  "bias_val": {
+    "mean": -8145.61,
+    "std": 23939.14
+  },
+  "rmse_val_seasonal_naive": {
+    "mean": 54076.01,
+    "std": 16950.87
+  },
+  "mae_val_pct_of_mean_revenue": {
+    "mean": 3.93,
+    "std": 1.31
+  },
+  "rmse_val_pct_of_mean_revenue": {
+    "mean": 4.81,
+    "std": 1.57
+  },
+  "rmse_train_pct_of_mean_revenue": 1.58,
+  "rmse_over_mae_val": 1.227,
+  "gap_rmse_val_over_train": 3.02,
+  "n_folds": 5,
+  "seed": 42,
+  "learning_curve": [
+    {
+      "train_months": 36,
+      "train_rows_after_lags": 12,
+      "mae_train": 14202.68,
+      "rmse_train": 19069.86,
+      "mae_val": 52644.33,
+      "rmse_val": 58181.23
+    },
+    {
+      "train_months": 48,
+      "train_rows_after_lags": 24,
+      "mae_train": 12032.61,
+      "rmse_train": 16422.5,
+      "mae_val": 35234.09,
+      "rmse_val": 45860.08
+    },
+    {
+      "train_months": 60,
+      "train_rows_after_lags": 36,
+      "mae_train": 11975.41,
+      "rmse_train": 16033.83,
+      "mae_val": 38672.24,
+      "rmse_val": 43799.6
+    },
+    {
+      "train_months": 72,
+      "train_rows_after_lags": 48,
+      "mae_train": 11676.76,
+      "rmse_train": 14948.32,
+      "mae_val": 32484.32,
+      "rmse_val": 40289.19
+    },
+    {
+      "train_months": 84,
+      "train_rows_after_lags": 60,
+      "mae_train": 11835.81,
+      "rmse_train": 14677.09,
+      "mae_val": 31971.96,
+      "rmse_val": 38914.74
+    }
+  ],
+  "corrective_action_check": {
+    "config": "max_depth=4, min_samples_leaf=4 (actual: max_depth=6, min_samples_leaf=2)",
+    "mae_train": {
+      "mean": 15881.2,
+      "std": 2148.46
+    },
+    "rmse_train": {
+      "mean": 19224.47,
+      "std": 2691.27
+    },
+    "mae_val": {
+      "mean": 32014.82,
+      "std": 8397.53
+    },
+    "rmse_val": {
+      "mean": 38661.77,
+      "std": 10159.32
+    },
+    "bias_val": {
+      "mean": -9354.29,
+      "std": 23409.25
+    },
+    "rmse_val_seasonal_naive": {
+      "mean": 54076.01,
+      "std": 16950.87
+    },
+    "mae_val_pct_of_mean_revenue": {
+      "mean": 3.89,
+      "std": 1.2
+    },
+    "rmse_val_pct_of_mean_revenue": {
+      "mean": 4.69,
+      "std": 1.45
+    },
+    "rmse_train_pct_of_mean_revenue": 2.31,
+    "rmse_over_mae_val": 1.21,
+    "gap_rmse_val_over_train": 2.01
+  }
+}
