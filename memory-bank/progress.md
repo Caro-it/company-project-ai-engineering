@@ -1,6 +1,6 @@
 # Progress
 
-_Última actualización: 2026-11-10 · rama `feature/inventory-backoffice`_
+_Última actualización: 2026-12-04 · rama `feature/rag-knowledge-base`_
 
 ## Hecho
 
@@ -82,6 +82,16 @@ _Última actualización: 2026-11-10 · rama `feature/inventory-backoffice`_
   - `uv run seed-inventory` (idempotente). Stock sembrado: 12 / 8 / 0 / 4 / 16 / 0.
   - `uv run pytest`: 148 tests correctos (30 de inventario), también contra PostgreSQL 16 local con `TEST_DATABASE_URL`. Prueba manual con uvicorn + PostgreSQL: seed, stock, 400 y 422.
   - Verificado contra Supabase el 2026-11-09: conexión, admin de pruebas, `seed-inventory` (6 activos, 5 entradas y 3 salidas) y prueba manual de los endpoints (stock, 400, 422, 401). PR #13 (`feature/inventory-orm`) mergeada en `main`.
+
+- **Hito 7 — RAG y Base de Conocimiento, rama `feature/rag-knowledge-base` (desde `main`).** Fuente de verdad: `07-trainning-rag/nexova-BRIEFING.es.md` del syllabus. Diseño: `docs/rag/rag-design.md`.
+  - Corpus: los 4 documentos de `00-general-contexts/nexova/` copiados a `docs/company-knowledge-base/`.
+  - `data/process/rag.py`: `setup()` (limpiar y recargar + IDs UUIDv5), chunking por bloques semánticos (14 chunks, ≥ 3 por documento) y `embed()` con `pplx-embed-v1-0.6b` del gateway de 4Geeks. Colección `nexova_knowledge`, distancia coseno.
+  - `data/pipelines/rag.py`: `retrieve()` con `min_score`, `generate_answer()` (voz de vendedor, restricciones del BRIEFING, línea `Fuente:`) con `glm-5.3-flash`, y `query()` = `retrieve()` + `generate_answer()`.
+  - `POST /knowledge/query` (router `knowledge`, con token) devuelve solo `{answer}`; 503 genérico si falla el pipeline. Dependencias `qdrant-client`, `openai` y `python-dotenv` en `services/api` (con `uv add`).
+  - Backoffice: página `/conocimiento` ("Asistente comercial") con estados de carga y error; `apiFetch` acepta un timeout propio.
+  - Qdrant en `docker-compose.yml` de la raíz (solo ese servicio; se fusionará con el compose de #infra-40).
+  - Tests: `tests/pipelines/test_rag.py` (16), `services/api/tests/test_knowledge_api.py` (4) y `uis/backoffice/__tests__/knowledge.test.ts` (4).
+  - Eval: `data/eval/test-queries.json` (13 preguntas del dominio + 4 fuera de dominio) y `data/eval/recall_at_3.py`.
 
 ## En curso / próximos pasos
 

@@ -38,6 +38,7 @@ uv run pytest            # o: .venv/Scripts/python -m pytest
 | Método | Ruta                            | Descripción                                                                       |
 | ------ | ------------------------------- | --------------------------------------------------------------------------------- |
 | GET    | `/api/health`                   | Comprobación de estado                                                            |
+| POST   | `/knowledge/query`              | Asistente comercial RAG: `{question}` → `{answer}` generado por el modelo (requiere token) |
 | POST   | `/api/incidents/analyze`        | Recibe un CSV (`multipart/form-data`, campo `file`) y devuelve el resumen en JSON |
 | GET    | `/api/incidents/results/export` | Descarga el último análisis como CSV                                              |
 | POST   | `/api/incidents`                | Crea una incidencia (siempre en `open`). 201                                      |
@@ -170,6 +171,22 @@ uv run seed-inventory     # idempotente: activos por SKU; órdenes solo si aún 
 6 activos, 5 entradas y 3 salidas (2 `allocation`, 1 `consumption`). Stock esperado en `GET /inventory/products`: NXV-IT-001 12 · NXV-IT-002 8 · NXV-PER-001 0 · NXV-PER-002 4 · NXV-OFF-001 16 · NXV-TRN-001 0.
 
 **Tests** (`tests/test_inventory_api.py`, 30 tests): usan SQLite en memoria en lugar de Supabase (nunca la `DATABASE_URL` de `.env`). Para pasarlos contra un PostgreSQL local de pruebas: `TEST_DATABASE_URL=postgresql://… uv run pytest tests/test_inventory_api.py` (borra las tablas de inventario al acabar cada test: **nunca** la BD de Supabase).
+
+## Base de conocimiento comercial (Hito 7 · RAG)
+
+`POST /knowledge/query` (requiere token) responde preguntas de SDRs y account managers con un texto generado por el modelo a partir de los documentos de `docs/company-knowledge-base/`. Body `{"question": "..."}` (3–1000 caracteres) → `{"answer": "..."}`. Nunca devuelve chunks, scores ni IDs de Qdrant; si el pipeline falla, 503 con un mensaje genérico.
+
+El router (`app/routers/knowledge.py`) solo llama a `query()` de `data/pipelines/rag.py` (raíz del monorepo). Diseño completo: [`docs/rag/rag-design.md`](../../docs/rag/rag-design.md).
+
+Variables en `.env` (ver `.env.example`): `GEEKS_LLM_API_KEY` (key de 4Geeks), `RAG_EMBEDDING_MODEL`, `RAG_GENERATION_MODEL`, `RAG_MIN_SCORE` y `QDRANT_URL` (o `QDRANT_PATH` para Qdrant embebido sin Docker).
+
+```powershell
+# desde la raíz del monorepo
+docker compose up -d qdrant
+uv run --project services/api python -m data.process.rag         # setup(): indexa nexova_knowledge
+uv run --project services/api python -m data.eval.recall_at_3    # Recall@3 y barrido de min_score
+uv run --project services/api python -m pytest tests/pipelines/test_rag.py
+```
 
 ## Autenticación
 
