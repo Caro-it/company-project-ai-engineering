@@ -134,3 +134,21 @@ def query(question: str) -> str:
     if not question or not question.strip():
         raise ValueError("La pregunta no puede estar vacía")
     return generate_answer(question, retrieve(question))
+
+
+def main() -> None:
+    """Prueba rápida desde la terminal: python -m data.pipelines.rag "pregunta"."""
+    import sys
+
+    questions = sys.argv[1:] or [
+        "¿Cuánto cuesta un programa de formación de 8 semanas?",
+        "¿Qué pasa si la terna no me convence?",
+        "El prospecto pide un 15% en vez del 22%, ¿se lo puedo ofrecer?",
+        "¿Tenéis oficina en Tokio?",
+    ]
+    for question in questions:
+        print(f"\n### {question}\n{query(question)}")
+
+
+if __name__ == "__main__":
+    main()
