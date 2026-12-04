@@ -17,7 +17,15 @@ from __future__ import annotations
 import logging
 import os
 
-from data.process.rag import COLLECTION_NAME, embed, get_llm_client, get_qdrant_client
+from data.process.rag import (
+    COLLECTION_NAME,
+    EMBEDDING_MODEL,
+    REPO_ROOT,
+    close_qdrant_client,
+    embed,
+    get_llm_client,
+    get_qdrant_client,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +33,7 @@ logger = logging.getLogger(__name__)
 GENERATION_MODEL = os.getenv("RAG_GENERATION_MODEL", "madrid-spain/z-ai/glm-5.3-flash")
 # Umbral de similitud coseno. Afinado con data/eval/recall_at_3.py
 # (ver docs/rag/rag-design.md, sección "Umbral min_score").
-DEFAULT_MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.45"))
+DEFAULT_MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.35"))
 DEFAULT_K = 5
 
 # Mensaje fijo para la petición al modelo cuando no hay contexto (lo redacta el LLM)
@@ -136,18 +144,49 @@ def query(question: str) -> str:
     return generate_answer(question, retrieve(question))
 
 
-def main() -> None:
-    """Prueba rápida desde la terminal: python -m data.pipelines.rag "pregunta"."""
-    import sys
+SAMPLE_QUESTIONS = [
+    "¿Cuánto cuesta un programa de formación de 8 semanas?",
+    "¿Qué pasa si la terna no me convence?",
+    "El prospecto pide bajar la tarifa del 22% al 15%, ¿se lo puedo ofrecer?",
+    "¿Cuánto tarda una búsqueda de un director comercial? ¿Me lo garantizáis?",
+    "¿Tenéis oficina en Tokio?",
+]
+SAMPLE_ANSWERS_PATH = REPO_ROOT / "data" / "eval" / "rag-sample-answers.md"
 
-    questions = sys.argv[1:] or [
-        "¿Cuánto cuesta un programa de formación de 8 semanas?",
-        "¿Qué pasa si la terna no me convence?",
-        "El prospecto pide un 15% en vez del 22%, ¿se lo puedo ofrecer?",
-        "¿Tenéis oficina en Tokio?",
-    ]
-    for question in questions:
-        print(f"\n### {question}\n{query(question)}")
+
+def main() -> None:
+    """Prueba desde la terminal: python -m data.pipelines.rag ["pregunta" ...].
+
+    Sin argumentos lanza SAMPLE_QUESTIONS y guarda preguntas, chunks recuperados
+    y respuestas en data/eval/rag-sample-answers.md (evidencia para el PR).
+    """
+    import sys
+    from datetime import datetime, timezone
+
+    questions = sys.argv[1:] or SAMPLE_QUESTIONS
+    try:
+        client = get_qdrant_client()
+        points = client.count(COLLECTION_NAME, exact=True).count
+        dimension = client.get_collection(COLLECTION_NAME).config.params.vectors.size
+        lines = [
+            "# Respuestas de ejemplo del asistente comercial (RAG)",
+            "",
+            f"- Ejecutado: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
+            f"- Colección: `{COLLECTION_NAME}` · {points} chunks · vectores de {dimension} dimensiones · coseno",
+            f"- Embeddings: `{EMBEDDING_MODEL}` · Generación: `{GENERATION_MODEL}` · `min_score` = {DEFAULT_MIN_SCORE}",
+            "",
+        ]
+        for question in questions:
+            context = retrieve(question)
+            answer = generate_answer(question, context)
+            sources = ", ".join(f"{c['source_document']} / {c['section']}" for c in context) or "ninguno (sin contexto)"
+            print(f"\n### {question}\n{answer}")
+            lines += [f"## {question}", "", f"_Chunks recuperados: {sources}_", "", answer, ""]
+        if not sys.argv[1:]:
+            SAMPLE_ANSWERS_PATH.write_text("\n".join(lines), encoding="utf-8")
+            print(f"\nGuardado en {SAMPLE_ANSWERS_PATH}")
+    finally:
+        close_qdrant_client()
 
 
 if __name__ == "__main__":

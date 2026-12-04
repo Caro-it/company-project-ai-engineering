@@ -326,15 +326,31 @@ def setup(directory: Path = KNOWLEDGE_BASE_DIR, *, recreate: bool = True) -> int
     return len(chunks)
 
 
+def close_qdrant_client() -> None:
+    """Cierra el cliente al acabar un script (evita el aviso de Qdrant al salir)."""
+    cache_info = getattr(get_qdrant_client, "cache_info", None)
+    if cache_info and cache_info().currsize:
+        get_qdrant_client().close()
+        get_qdrant_client.cache_clear()
+
+
 def main() -> None:
-    count = setup()
-    total = get_qdrant_client().count(COLLECTION_NAME, exact=True).count
-    print(f"Colección '{COLLECTION_NAME}': {count} chunks indexados ({total} puntos en Qdrant)")
-    per_doc: dict[str, int] = {}
-    for chunk in build_chunks():
-        per_doc[chunk.source_document] = per_doc.get(chunk.source_document, 0) + 1
-    for doc, n in per_doc.items():
-        print(f"  - {doc}: {n} chunks")
+    try:
+        count = setup()
+        client = get_qdrant_client()
+        total = client.count(COLLECTION_NAME, exact=True).count
+        dimension = client.get_collection(COLLECTION_NAME).config.params.vectors.size
+        print(
+            f"Colección '{COLLECTION_NAME}': {count} chunks indexados ({total} puntos en Qdrant), "
+            f"vectores de {dimension} dimensiones, distancia coseno"
+        )
+        per_doc: dict[str, int] = {}
+        for chunk in build_chunks():
+            per_doc[chunk.source_document] = per_doc.get(chunk.source_document, 0) + 1
+        for doc, n in per_doc.items():
+            print(f"  - {doc}: {n} chunks")
+    finally:
+        close_qdrant_client()
 
 
 if __name__ == "__main__":

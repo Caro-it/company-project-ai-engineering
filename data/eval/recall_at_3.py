@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from data.pipelines.rag import DEFAULT_MIN_SCORE, _search
-from data.process.rag import COLLECTION_NAME, EMBEDDING_MODEL, embed
+from data.process.rag import COLLECTION_NAME, EMBEDDING_MODEL, close_qdrant_client, embed
 
 EVAL_DIR = Path(__file__).resolve().parent
 QUERIES_PATH = EVAL_DIR / "test-queries.json"
@@ -98,7 +98,10 @@ def run() -> dict:
 
 
 def main() -> None:
-    result = run()
+    try:
+        result = run()
+    finally:
+        close_qdrant_client()
     RESULTS_PATH.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(f"Recall@3 = {result['recall_at_3']:.0%} ({'OK' if result['passed'] else 'NO llega'} al {TARGET_RECALL:.0%})")
