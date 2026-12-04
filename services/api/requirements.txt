@@ -8,11 +8,18 @@ annotated-doc==0.0.5
 annotated-types==0.8.0
     # via pydantic
 anyio==4.15.1
-    # via starlette
+    # via
+    #   httpx
+    #   httpx2
+    #   openai
+    #   starlette
 bcrypt==5.0.0
     # via libpass
 certifi==2026.10.23
-    # via requests
+    # via
+    #   httpcore
+    #   httpx
+    #   requests
 cffi==2.1.1 ; platform_python_implementation != 'PyPy'
     # via cryptography
 charset-normalizer==3.5.2
@@ -29,17 +36,52 @@ email-validator==2.3.0
     # via nexova-api
 fastapi==0.143.3
     # via nexova-api
+grpcio==1.86.0
+    # via qdrant-client
 h11==0.16.0
-    # via uvicorn
+    # via
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+h2==4.4.1
+    # via httpx
+hpack==4.2.0
+    # via h2
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.16.0 ; sys_platform != 'emscripten'
+    # via httpx2
+httpx==0.29.0
+    # via qdrant-client
+httpx2==2.16.0
+    # via openai
+httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscripten'
+    # via httpx2
+hyperframe==6.1.0
+    # via h2
 idna==3.20
     # via
     #   anyio
     #   email-validator
+    #   httpx
+    #   httpx2
     #   requests
+jiter==0.19.0
+    # via openai
 libpass==1.9.4
+    # via nexova-api
+numpy==2.4.6 ; python_full_version < '3.12'
+    # via qdrant-client
+numpy==2.5.5 ; python_full_version >= '3.12'
+    # via qdrant-client
+openai==3.63.0
     # via nexova-api
 opentelemetry-api==1.45.1
     # via fastapi
+portalocker==4.4.2
+    # via qdrant-client
+protobuf==7.36.2
+    # via qdrant-client
 psycopg2-binary==2.9.13
     # via nexova-api
 pyasn1==0.6.4
@@ -51,17 +93,23 @@ pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementati
 pydantic==2.14.1
     # via
     #   fastapi
+    #   openai
     #   pydantic-settings
+    #   qdrant-client
     #   sqlmodel
 pydantic-core==2.50.1
     # via pydantic
 pydantic-settings==2.16.1
     # via nexova-api
 python-dotenv==1.2.4
-    # via pydantic-settings
+    # via
+    #   nexova-api
+    #   pydantic-settings
 python-jose==3.5.0
     # via nexova-api
 python-multipart==0.0.32
+    # via nexova-api
+qdrant-client==1.20.0
     # via nexova-api
 requests==2.34.2
     # via resend
@@ -71,6 +119,8 @@ rsa==4.9.1
     # via python-jose
 six==1.17.0
     # via ecdsa
+sniffio==1.3.1
+    # via openai
 sqlalchemy==2.1.8
     # via sqlmodel
 sqlmodel==0.0.48
@@ -79,10 +129,17 @@ starlette==1.8.0
     # via fastapi
 tinydb==4.9.0
     # via nexova-api
+truststore==0.10.5 ; sys_platform != 'emscripten'
+    # via
+    #   httpcore2
+    #   httpx2
 typing-extensions==4.16.0
     # via
     #   anyio
     #   fastapi
+    #   grpcio
+    #   httpx2
+    #   openai
     #   opentelemetry-api
     #   pydantic
     #   pydantic-core
@@ -98,6 +155,8 @@ typing-inspection==0.4.4
     #   pydantic
     #   pydantic-settings
 urllib3==2.8.0
-    # via requests
+    # via
+    #   qdrant-client
+    #   requests
 uvicorn==0.54.0
     # via nexova-api
