@@ -86,7 +86,7 @@ _Última actualización: 2026-12-04 · rama `feature/rag-knowledge-base`_
 - **Hito 7 — RAG y Base de Conocimiento, rama `feature/rag-knowledge-base` (desde `main`).** Fuente de verdad: `07-trainning-rag/nexova-BRIEFING.es.md` del syllabus. Diseño: `docs/rag/rag-design.md`.
   - Corpus: los 4 documentos de `00-general-contexts/nexova/` copiados a `docs/company-knowledge-base/`.
   - `data/process/rag.py`: `setup()` (limpiar y recargar + IDs UUIDv5), chunking por bloques semánticos (14 chunks, ≥ 3 por documento) y `embed()` con `pplx-embed-v1-0.6b` del gateway de 4Geeks. Colección `nexova_knowledge`, distancia coseno.
-  - `data/pipelines/rag.py`: `retrieve()` con `min_score`, `generate_answer()` (voz de vendedor, restricciones del BRIEFING, línea `Fuente:`) con `glm-5.3-flash`, y `query()` = `retrieve()` + `generate_answer()`.
+  - `data/pipelines/rag.py`: `retrieve()` con `min_score`, `generate_answer()` (voz de vendedor, restricciones del BRIEFING, línea `Fuente:`) con `deepseek-v4-flash`, y `query()` = `retrieve()` + `generate_answer()`.
   - `POST /knowledge/query` (router `knowledge`, con token) devuelve solo `{answer}`; 503 genérico si falla el pipeline. Dependencias `qdrant-client`, `openai` y `python-dotenv` en `services/api` (con `uv add`).
   - Backoffice: página `/conocimiento` ("Asistente comercial") con estados de carga y error; `apiFetch` acepta un timeout propio.
   - Qdrant en `docker-compose.yml` de la raíz (solo ese servicio; se fusionará con el compose de #infra-40).

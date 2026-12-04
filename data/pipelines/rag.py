@@ -30,7 +30,9 @@ from data.process.rag import (
 logger = logging.getLogger(__name__)
 
 # Modelo de GENERACIÓN (chat) proporcionado por 4Geeks. Distinto del de embeddings.
-GENERATION_MODEL = os.getenv("RAG_GENERATION_MODEL", "madrid-spain/z-ai/glm-5.3-flash")
+GENERATION_MODEL = os.getenv(
+    "RAG_GENERATION_MODEL", "madrid-spain/openrouter/deepseek/deepseek-v4-flash"
+)
 # Umbral de similitud coseno. Afinado con data/eval/recall_at_3.py
 # (ver docs/rag/rag-design.md, sección "Umbral min_score").
 DEFAULT_MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.35"))
@@ -117,11 +119,24 @@ def build_prompt(question: str, context: list[dict]) -> str:
 
 def _generate(messages: list[dict]) -> str:
     """Llamada al LLM de generación aislada para poder sustituirla en los tests."""
-    completion = get_llm_client().chat.completions.create(
-        model=GENERATION_MODEL,
-        messages=messages,
-        temperature=0.2,
-    )
+    from openai import BadRequestError
+
+    client = get_llm_client()
+    try:
+        completion = client.chat.completions.create(
+            model=GENERATION_MODEL,
+            messages=messages,
+            temperature=0.2,
+        )
+    except BadRequestError as error:
+        if "model" not in str(error).lower():
+            raise
+        # Nombre de modelo no aceptado por la key: muestra los que sí acepta
+        available = ", ".join(sorted(m.id for m in client.models.list()))
+        raise RuntimeError(
+            f"El gateway no acepta RAG_GENERATION_MODEL={GENERATION_MODEL}. "
+            f"Modelos de tu key: {available}"
+        ) from error
     content = completion.choices[0].message.content
     if not content or not content.strip():
         raise RuntimeError("El modelo de generación devolvió una respuesta vacía")

@@ -85,7 +85,7 @@ Tamaño: entre 144 y 455 caracteres por chunk (≈ 40–120 tokens). Cada chunk 
 |---|---|
 | Gateway | `https://llm.4geeks.ai/v1` (compatible con OpenAI), key de estudiante de 4Geeks en `GEEKS_LLM_API_KEY` |
 | Modelo de **embeddings** | `madrid-spain/openrouter/perplexity/pplx-embed-v1-0.6b` (`RAG_EMBEDDING_MODEL`), el modelo de embeddings que ofrece la key de 4Geeks |
-| Modelo de **generación** | `madrid-spain/z-ai/glm-5.3-flash` (`RAG_GENERATION_MODEL`), modelo de chat de la key de 4Geeks |
+| Modelo de **generación** | `madrid-spain/openrouter/deepseek/deepseek-v4-flash` (`RAG_GENERATION_MODEL`), modelo de chat de la key de 4Geeks |
 | Dimensión del vector | PENDIENTE_DIMENSION (se lee del primer vector al crear la colección, así no hay desajuste) |
 | Distancia en Qdrant | Coseno (`Distance.COSINE`) |
 | `k` | 5 |
