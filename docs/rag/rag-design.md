@@ -86,10 +86,10 @@ Tamaño: entre 144 y 455 caracteres por chunk (≈ 40–120 tokens). Cada chunk 
 | Gateway | `https://llm.4geeks.ai/v1` (compatible con OpenAI), key de estudiante de 4Geeks en `GEEKS_LLM_API_KEY` |
 | Modelo de **embeddings** | `madrid-spain/openrouter/perplexity/pplx-embed-v1-0.6b` (`RAG_EMBEDDING_MODEL`), el modelo de embeddings que ofrece la key de 4Geeks |
 | Modelo de **generación** | `madrid-spain/openrouter/deepseek/deepseek-v4-flash` (`RAG_GENERATION_MODEL`), modelo de chat de la key de 4Geeks |
-| Dimensión del vector | PENDIENTE_DIMENSION (se lee del primer vector al crear la colección, así no hay desajuste) |
+| Dimensión del vector | 1024 (se lee del primer vector al crear la colección, así no hay desajuste) |
 | Distancia en Qdrant | Coseno (`Distance.COSINE`) |
 | `k` | 5 |
-| `min_score` | PENDIENTE_MIN_SCORE (`RAG_MIN_SCORE`) |
+| `min_score` | **0,35** (`RAG_MIN_SCORE`) |
 
 Son dos IDs de modelo distintos y un test lo comprueba (`test_modelos_de_embeddings_y_generacion_son_distintos`). Ambos se configuran por variable de entorno, así se puede cambiar cualquiera sin tocar el código.
 
@@ -106,13 +106,40 @@ Son dos IDs de modelo distintos y un test lo comprueba (`test_modelos_de_embeddi
 
 Para cada umbral entre 0,20 y 0,90 mide qué % de preguntas del dominio conserva su chunk correcto en el top 3 y qué % de preguntas fuera del dominio se queda sin contexto. Se eligió el umbral que separa las dos poblaciones sin perder Recall@3.
 
-PENDIENTE_AFINADO
+Resultado (ejecución del 4 dic 2026, `data/eval/rag-eval-results.json`):
+
+| | Score coseno |
+|---|---|
+| Chunk correcto de las preguntas del dominio | entre **0,49** (q03, formato virtual o híbrido) y **0,71** (q10, objeción del 22%) |
+| Mejor chunk de las preguntas fuera del dominio | entre 0,04 y **0,14** |
+
+| `min_score` | Recall@3 con umbral | Fuera de dominio sin contexto |
+|---|---|---|
+| 0,20 – 0,45 | 100% | 100% |
+| 0,50 | 92% | 100% |
+| 0,55 | 77% | 100% |
+| 0,60 | 69% | 100% |
+| 0,70 | 8% | 100% |
+
+Cualquier valor entre 0,15 y 0,49 separa las dos poblaciones. Se eligió **0,35**: deja unos 0,14 de margen por debajo de la pregunta del dominio con peor score y 0,21 por encima de la mejor pregunta fuera del dominio. Además, descarta los chunks de relleno que aparecen en 2.ª y 3.ª posición con scores de 0,20–0,33, así el prompt solo lleva contexto relevante. Con 0,50 o más ya se perderían preguntas buenas (formato de la formación, plazos de un director).
 
 ## 4. Evaluación de la recuperación (Recall@3)
 
 Recall@3 = preguntas del dominio con el chunk esperado (`source_document` + `section`) entre los 3 primeros resultados / total de preguntas del dominio. Objetivo del BRIEFING: **≥ 80%**.
 
-PENDIENTE_RECALL
+**Resultado: Recall@3 = 100% (13/13)**, por encima del 80% del BRIEFING. Las 13 preguntas del dominio tienen su chunk esperado en **1.ª posición**. Cubren los 4 documentos fuente: 3 de `service-lines`, 3 de `pricing-model`, 3 de `hiring-process-sla` y 4 de `objection-handling`.
+
+### Respuestas de ejemplo (de extremo a extremo)
+
+Con `python -m data.pipelines.rag` se guardan en [`data/eval/rag-sample-answers.md`](../../data/eval/rag-sample-answers.md). Revisadas contra los documentos fuente:
+
+- **Formación de 8 semanas:** "desde 6.200 USD para grupos de hasta 15 personas", y más de 15 personas requieren cotización personalizada. Cifras exactas.
+- **La terna no convence:** ronda adicional sin costo con feedback específico, como dice `objection-handling`.
+- **Bajar del 22% al 15%:** no ofrece descuento, remite a la aprobación de Marcos Ibáñez y defiende el valor (garantía de 6 meses y verificación de referencias).
+- **Plazo de un director comercial:** 6 semanas **promedio**, terna de 3 a 4, y aclara que no es una garantía contractual. La única garantía es el reemplazo de 6 meses.
+- **¿Oficina en Tokio?:** ningún chunk supera el umbral, así que el modelo responde que la base de conocimiento no lo confirma y remite a un account manager senior (`Fuente: ninguna`).
+
+Observación: en la respuesta de Tokio el modelo menciona las oficinas de Valencia y Miami, que no vienen del contexto sino del prompt de sistema. Ese dato es correcto según `CONTEXT.md`, pero si se quisiera una política más estricta habría que quitarlo del prompt.
 
 Resultados completos (top 3 con scores por pregunta y barrido de umbrales): [`data/eval/rag-eval-results.json`](../../data/eval/rag-eval-results.json).
 

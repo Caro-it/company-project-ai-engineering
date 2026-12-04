@@ -1,0 +1,515 @@
+{
+  "run_at": "2026-12-04T19:42:26+00:00",
+  "collection": "nexova_knowledge",
+  "embedding_model": "madrid-spain/openrouter/perplexity/pplx-embed-v1-0.6b",
+  "in_domain_questions": 13,
+  "out_of_domain_questions": 4,
+  "recall_at_3": 1.0,
+  "target": 0.8,
+  "passed": true,
+  "current_min_score": 0.45,
+  "threshold_sweep": [
+    {
+      "min_score": 0.2,
+      "recall_at_3_with_threshold": 1.0,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.25,
+      "recall_at_3_with_threshold": 1.0,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.3,
+      "recall_at_3_with_threshold": 1.0,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.35,
+      "recall_at_3_with_threshold": 1.0,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.4,
+      "recall_at_3_with_threshold": 1.0,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.45,
+      "recall_at_3_with_threshold": 1.0,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.5,
+      "recall_at_3_with_threshold": 0.923,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.55,
+      "recall_at_3_with_threshold": 0.769,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.6,
+      "recall_at_3_with_threshold": 0.692,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.65,
+      "recall_at_3_with_threshold": 0.538,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.7,
+      "recall_at_3_with_threshold": 0.077,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.75,
+      "recall_at_3_with_threshold": 0.0,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.8,
+      "recall_at_3_with_threshold": 0.0,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.85,
+      "recall_at_3_with_threshold": 0.0,
+      "out_of_domain_rejected": 1.0
+    },
+    {
+      "min_score": 0.9,
+      "recall_at_3_with_threshold": 0.0,
+      "out_of_domain_rejected": 1.0
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "question": "¿Qué incluye el servicio de headhunting ejecutivo?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.6559,
+      "top1_score": 0.6559,
+      "top3": [
+        {
+          "source_document": "service-lines",
+          "section": "Headhunting ejecutivo y de mandos medios",
+          "score": 0.6559
+        },
+        {
+          "source_document": "pricing-model",
+          "section": "Headhunting ejecutivo",
+          "score": 0.5892
+        },
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Tiempos de entrega comprometidos por tipo de búsqueda",
+          "score": 0.3104
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "question": "¿Cuál es el tamaño mínimo de equipo si contrato el outsourcing de soporte al cliente?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.6617,
+      "top1_score": 0.6617,
+      "top3": [
+        {
+          "source_document": "service-lines",
+          "section": "Outsourcing de equipos de soporte al cliente",
+          "score": 0.6617
+        },
+        {
+          "source_document": "pricing-model",
+          "section": "Outsourcing de soporte al cliente",
+          "score": 0.5584
+        },
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Tiempos de entrega comprometidos por tipo de búsqueda",
+          "score": 0.2811
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "question": "¿Los programas de formación pueden ser virtuales o híbridos?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.4924,
+      "top1_score": 0.4924,
+      "top3": [
+        {
+          "source_document": "service-lines",
+          "section": "Formación corporativa en habilidades blandas y liderazgo",
+          "score": 0.4924
+        },
+        {
+          "source_document": "pricing-model",
+          "section": "Formación corporativa",
+          "score": 0.3285
+        },
+        {
+          "source_document": "objection-handling",
+          "section": "¿Puedo pagar todo al final, cuando el candidato empiece a trabajar?",
+          "score": 0.1971
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "question": "¿Cuánto cuesta un programa de formación de 8 semanas?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.6692,
+      "top1_score": 0.6692,
+      "top3": [
+        {
+          "source_document": "pricing-model",
+          "section": "Formación corporativa",
+          "score": 0.6692
+        },
+        {
+          "source_document": "service-lines",
+          "section": "Formación corporativa en habilidades blandas y liderazgo",
+          "score": 0.3828
+        },
+        {
+          "source_document": "pricing-model",
+          "section": "Outsourcing de soporte al cliente",
+          "score": 0.3272
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "¿Cómo se factura una búsqueda de headhunting y qué porcentaje del salario cobráis?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.6953,
+      "top1_score": 0.6953,
+      "top3": [
+        {
+          "source_document": "pricing-model",
+          "section": "Headhunting ejecutivo",
+          "score": 0.6953
+        },
+        {
+          "source_document": "service-lines",
+          "section": "Headhunting ejecutivo y de mandos medios",
+          "score": 0.4153
+        },
+        {
+          "source_document": "objection-handling",
+          "section": "¿Puedo pagar todo al final, cuando el candidato empiece a trabajar?",
+          "score": 0.3265
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "question": "¿Cuánto cuesta cada agente de soporte al mes y cuál es el contrato mínimo?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.6892,
+      "top1_score": 0.6892,
+      "top3": [
+        {
+          "source_document": "pricing-model",
+          "section": "Outsourcing de soporte al cliente",
+          "score": 0.6892
+        },
+        {
+          "source_document": "service-lines",
+          "section": "Outsourcing de equipos de soporte al cliente",
+          "score": 0.4413
+        },
+        {
+          "source_document": "pricing-model",
+          "section": "Headhunting ejecutivo",
+          "score": 0.321
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "¿Cuánto se tarda en cubrir un puesto de director o gerente?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.5357,
+      "top1_score": 0.5357,
+      "top3": [
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Tiempos de entrega comprometidos por tipo de búsqueda",
+          "score": 0.5357
+        },
+        {
+          "source_document": "service-lines",
+          "section": "Headhunting ejecutivo y de mandos medios",
+          "score": 0.4336
+        },
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Si a las 4 semanas de una búsqueda ejecutiva no hay al menos un candidato calificado presentado",
+          "score": 0.3453
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "question": "¿Qué pasa si a las 4 semanas de una búsqueda ejecutiva todavía no hay candidatos?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.6676,
+      "top1_score": 0.6676,
+      "top3": [
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Si a las 4 semanas de una búsqueda ejecutiva no hay al menos un candidato calificado presentado",
+          "score": 0.6676
+        },
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Tiempos de entrega comprometidos por tipo de búsqueda",
+          "score": 0.5195
+        },
+        {
+          "source_document": "service-lines",
+          "section": "Headhunting ejecutivo y de mandos medios",
+          "score": 0.4416
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "question": "¿Garantizáis el plazo si solo hay un candidato posible en una ciudad concreta?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.5232,
+      "top1_score": 0.5232,
+      "top3": [
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Nexova no garantiza tiempos de entrega para búsquedas con requisitos de ubicación geográfica muy…",
+          "score": 0.5232
+        },
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Tiempos de entrega comprometidos por tipo de búsqueda",
+          "score": 0.4147
+        },
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Si a las 4 semanas de una búsqueda ejecutiva no hay al menos un candidato calificado presentado",
+          "score": 0.3691
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "El prospecto dice que un 22% le parece caro comparado con otras firmas, ¿qué le respondo?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.7137,
+      "top1_score": 0.7137,
+      "top3": [
+        {
+          "source_document": "objection-handling",
+          "section": "22% me parece caro comparado con otras firmas.",
+          "score": 0.7137
+        },
+        {
+          "source_document": "objection-handling",
+          "section": "¿Puedo pagar todo al final, cuando el candidato empiece a trabajar?",
+          "score": 0.3938
+        },
+        {
+          "source_document": "objection-handling",
+          "section": "¿Qué pasa si no estoy conforme con la terna presentada?",
+          "score": 0.3745
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "¿Qué pasa si la terna no me convence?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.6459,
+      "top1_score": 0.6459,
+      "top3": [
+        {
+          "source_document": "objection-handling",
+          "section": "¿Qué pasa si no estoy conforme con la terna presentada?",
+          "score": 0.6459
+        },
+        {
+          "source_document": "objection-handling",
+          "section": "22% me parece caro comparado con otras firmas.",
+          "score": 0.3011
+        },
+        {
+          "source_document": "objection-handling",
+          "section": "¿Puedo pagar todo al final, cuando el candidato empiece a trabajar?",
+          "score": 0.2727
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "¿Puedo pagar toda la búsqueda al final, cuando el candidato empiece a trabajar?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.5762,
+      "top1_score": 0.5762,
+      "top3": [
+        {
+          "source_document": "objection-handling",
+          "section": "¿Puedo pagar todo al final, cuando el candidato empiece a trabajar?",
+          "score": 0.5762
+        },
+        {
+          "source_document": "pricing-model",
+          "section": "Headhunting ejecutivo",
+          "score": 0.4578
+        },
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Si a las 4 semanas de una búsqueda ejecutiva no hay al menos un candidato calificado presentado",
+          "score": 0.3652
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "¿Trabajáis también con empresas competidoras de mi sector?",
+      "in_domain": true,
+      "expected_rank": 1,
+      "expected_score": 0.6369,
+      "top1_score": 0.6369,
+      "top3": [
+        {
+          "source_document": "objection-handling",
+          "section": "¿Trabajan con empresas de mi mismo sector que sean competencia directa?",
+          "score": 0.6369
+        },
+        {
+          "source_document": "objection-handling",
+          "section": "22% me parece caro comparado con otras firmas.",
+          "score": 0.3081
+        },
+        {
+          "source_document": "objection-handling",
+          "section": "¿Qué pasa si no estoy conforme con la terna presentada?",
+          "score": 0.2858
+        }
+      ]
+    },
+    {
+      "id": "x01",
+      "question": "¿Qué tiempo hará mañana en Valencia?",
+      "in_domain": false,
+      "expected_rank": null,
+      "expected_score": null,
+      "top1_score": 0.1388,
+      "top3": [
+        {
+          "source_document": "objection-handling",
+          "section": "22% me parece caro comparado con otras firmas.",
+          "score": 0.1388
+        },
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Nexova no garantiza tiempos de entrega para búsquedas con requisitos de ubicación geográfica muy…",
+          "score": 0.1191
+        },
+        {
+          "source_document": "hiring-process-sla",
+          "section": "Tiempos de entrega comprometidos por tipo de búsqueda",
+          "score": 0.1078
+        }
+      ]
+    },
+    {
+      "id": "x02",
+      "question": "¿Cuál es la receta de la paella valenciana?",
+      "in_domain": false,
+      "expected_rank": null,
+      "expected_score": null,
+      "top1_score": 0.1027,
+      "top3": [
+        {
+          "source_document": "objection-handling",
+          "section": "22% me parece caro comparado con otras firmas.",
+          "score": 0.1027
+        },
+        {
+          "source_document": "objection-handling",
+          "section": "¿Puedo pagar todo al final, cuando el candidato empiece a trabajar?",
+          "score": 0.0947
+        },
+        {
+          "source_document": "pricing-model",
+          "section": "Formación corporativa",
+          "score": 0.0825
+        }
+      ]
+    },
+    {
+      "id": "x03",
+      "question": "¿Quién ganó el último mundial de fútbol?",
+      "in_domain": false,
+      "expected_rank": null,
+      "expected_score": null,
+      "top1_score": 0.0384,
+      "top3": [
+        {
+          "source_document": "objection-handling",
+          "section": "¿Trabajan con empresas de mi mismo sector que sean competencia directa?",
+          "score": 0.0384
+        },
+        {
+          "source_document": "service-lines",
+          "section": "Formación corporativa en habilidades blandas y liderazgo",
+          "score": 0.0328
+        },
+        {
+          "source_document": "objection-handling",
+          "section": "¿Puedo pagar todo al final, cuando el candidato empiece a trabajar?",
+          "score": 0.026
+        }
+      ]
+    },
+    {
+      "id": "x04",
+      "question": "¿Cómo configuro una VPN en Windows?",
+      "in_domain": false,
+      "expected_rank": null,
+      "expected_score": null,
+      "top1_score": 0.127,
+      "top3": [
+        {
+          "source_document": "service-lines",
+          "section": "Outsourcing de equipos de soporte al cliente",
+          "score": 0.127
+        },
+        {
+          "source_document": "pricing-model",
+          "section": "Outsourcing de soporte al cliente",
+          "score": 0.1013
+        },
+        {
+          "source_document": "service-lines",
+          "section": "Visión general",
+          "score": 0.096
+        }
+      ]
+    }
+  ]
+}
