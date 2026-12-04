@@ -43,6 +43,9 @@ export function Sidebar() {
               <NavLink href="/inventory/orders">Historial de entradas y salidas</NavLink>
             </li>
             <li>
+              <NavLink href="/conocimiento">Asistente comercial</NavLink>
+            </li>
+            <li>
               <NavLink href="/account/profile">Mi perfil</NavLink>
             </li>
             <li>

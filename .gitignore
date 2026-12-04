@@ -13,3 +13,6 @@ __pycache__/
 scripts/results.csv
 services/api/data/
 .coverage
+
+# Qdrant en modo embebido (QDRANT_PATH) para desarrollo sin Docker
+data/qdrant-local/
