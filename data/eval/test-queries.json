@@ -1,0 +1,91 @@
+{
+  "description": "Preguntas de prueba del RAG de Nexova (Hito 7). 'expected' indica el chunk correcto (source_document + section). Las preguntas con expected = null están fuera del dominio y solo se usan para afinar min_score; no cuentan en Recall@3.",
+  "collection": "nexova_knowledge",
+  "queries": [
+    {
+      "id": "q01",
+      "question": "¿Qué incluye el servicio de headhunting ejecutivo?",
+      "expected": {"source_document": "service-lines", "section": "Headhunting ejecutivo y de mandos medios"}
+    },
+    {
+      "id": "q02",
+      "question": "¿Cuál es el tamaño mínimo de equipo si contrato el outsourcing de soporte al cliente?",
+      "expected": {"source_document": "service-lines", "section": "Outsourcing de equipos de soporte al cliente"}
+    },
+    {
+      "id": "q03",
+      "question": "¿Los programas de formación pueden ser virtuales o híbridos?",
+      "expected": {"source_document": "service-lines", "section": "Formación corporativa en habilidades blandas y liderazgo"}
+    },
+    {
+      "id": "q04",
+      "question": "¿Cuánto cuesta un programa de formación de 8 semanas?",
+      "expected": {"source_document": "pricing-model", "section": "Formación corporativa"}
+    },
+    {
+      "id": "q05",
+      "question": "¿Cómo se factura una búsqueda de headhunting y qué porcentaje del salario cobráis?",
+      "expected": {"source_document": "pricing-model", "section": "Headhunting ejecutivo"}
+    },
+    {
+      "id": "q06",
+      "question": "¿Cuánto cuesta cada agente de soporte al mes y cuál es el contrato mínimo?",
+      "expected": {"source_document": "pricing-model", "section": "Outsourcing de soporte al cliente"}
+    },
+    {
+      "id": "q07",
+      "question": "¿Cuánto se tarda en cubrir un puesto de director o gerente?",
+      "expected": {"source_document": "hiring-process-sla", "section": "Tiempos de entrega comprometidos por tipo de búsqueda"}
+    },
+    {
+      "id": "q08",
+      "question": "¿Qué pasa si a las 4 semanas de una búsqueda ejecutiva todavía no hay candidatos?",
+      "expected": {"source_document": "hiring-process-sla", "section": "Si a las 4 semanas de una búsqueda ejecutiva no hay al menos un candidato calificado presentado"}
+    },
+    {
+      "id": "q09",
+      "question": "¿Garantizáis el plazo si solo hay un candidato posible en una ciudad concreta?",
+      "expected": {"source_document": "hiring-process-sla", "section": "Nexova no garantiza tiempos de entrega para búsquedas con requisitos de ubicación geográfica muy…"}
+    },
+    {
+      "id": "q10",
+      "question": "El prospecto dice que un 22% le parece caro comparado con otras firmas, ¿qué le respondo?",
+      "expected": {"source_document": "objection-handling", "section": "22% me parece caro comparado con otras firmas."}
+    },
+    {
+      "id": "q11",
+      "question": "¿Qué pasa si la terna no me convence?",
+      "expected": {"source_document": "objection-handling", "section": "¿Qué pasa si no estoy conforme con la terna presentada?"}
+    },
+    {
+      "id": "q12",
+      "question": "¿Puedo pagar toda la búsqueda al final, cuando el candidato empiece a trabajar?",
+      "expected": {"source_document": "objection-handling", "section": "¿Puedo pagar todo al final, cuando el candidato empiece a trabajar?"}
+    },
+    {
+      "id": "q13",
+      "question": "¿Trabajáis también con empresas competidoras de mi sector?",
+      "expected": {"source_document": "objection-handling", "section": "¿Trabajan con empresas de mi mismo sector que sean competencia directa?"}
+    },
+    {
+      "id": "x01",
+      "question": "¿Qué tiempo hará mañana en Valencia?",
+      "expected": null
+    },
+    {
+      "id": "x02",
+      "question": "¿Cuál es la receta de la paella valenciana?",
+      "expected": null
+    },
+    {
+      "id": "x03",
+      "question": "¿Quién ganó el último mundial de fútbol?",
+      "expected": null
+    },
+    {
+      "id": "x04",
+      "question": "¿Cómo configuro una VPN en Windows?",
+      "expected": null
+    }
+  ]
+}
